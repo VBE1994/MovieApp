@@ -1,0 +1,24 @@
+/* Keskitetty layout Home- ja About-sivulle */
+.home-content,
+.about-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+}
+
+.home-content h1,
+.about-content h1 {
+  font-size: 2rem; /* isompi otsikko */
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.home-content p,
+.about-content p {
+  font-size: 1.2rem; /* isompi leipäteksti */
+  color: #444;
+  max-width: 600px;
+}

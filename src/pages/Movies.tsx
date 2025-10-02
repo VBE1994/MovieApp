@@ -1,13 +1,18 @@
 import React from "react";
+import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent } from "@ionic/react";
 import MovieList from "../components/MovieList";
 
-const Movies: React.FC = () => {
-  return (
-    <div>
-      <h1 style={{ padding: "1rem" }}>Movies</h1>
+const Movies: React.FC = () => (
+  <IonPage>
+    <IonHeader>
+      <IonToolbar>
+        <IonTitle>Movies</IonTitle>
+      </IonToolbar>
+    </IonHeader>
+    <IonContent>
       <MovieList />
-    </div>
-  );
-};
+    </IonContent>
+  </IonPage>
+);
 
 export default Movies;

@@ -1,68 +1,55 @@
 import React, { useEffect, useState } from "react";
+import {
+  IonGrid,
+  IonRow,
+  IonCol,
+  IonCard,
+  IonCardHeader,
+  IonCardTitle,
+  IonCardContent,
+  IonContent,
+} from "@ionic/react";
 
-interface Movie {
-  id: number;
-  title: string;
-  poster_path: string;
-}
+const API_KEY = "61015177e48aab1449e598fc02c42fe9";
+const API_URL = `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`;
 
 const MovieList: React.FC = () => {
-  const [movies, setMovies] = useState<Movie[]>([]);
+  const [movies, setMovies] = useState<any[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("https://api.themoviedb.org/3/movie/popular?api_key=61015177e48aab1449e598fc02c42fe9")
+    fetch(API_URL)
       .then((res) => {
-        if (!res.ok) {
-          throw new Error("API request failed: " + res.status);
-        }
+        if (!res.ok) throw new Error("API request failed: " + res.status);
         return res.json();
       })
-      .then((data) => {
-        if (data.results) {
-          setMovies(data.results);
-        } else {
-          setError("No results found");
-        }
-      })
+      .then((data) => setMovies(data.results))
       .catch((err) => setError(err.message));
   }, []);
 
-  if (error) {
-    return <p style={{ color: "red", padding: "1rem" }}>Error: {error}</p>;
-  }
+  if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
-    <div style={{ padding: "1rem" }}>
-      <h2>Popular Movies</h2>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))",
-          gap: "1rem",
-        }}
-      >
-        {movies.map((movie) => (
-          <div
-            key={movie.id}
-            style={{
-              border: "1px solid #ccc",
-              borderRadius: "10px",
-              overflow: "hidden",
-              textAlign: "center",
-              backgroundColor: "#f9f9f9",
-            }}
-          >
-            <img
-              src={`https://image.tmdb.org/t/p/w200${movie.poster_path}`}
-              alt={movie.title}
-              style={{ width: "100%" }}
-            />
-            <h3 style={{ fontSize: "1rem", margin: "0.5rem" }}>{movie.title}</h3>
-          </div>
-        ))}
-      </div>
-    </div>
+    <IonContent>
+      <IonGrid>
+        <IonRow>
+          {movies.map((movie) => (
+            <IonCol size="6" key={movie.id}>
+              <IonCard>
+                <img
+                  src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                  alt={movie.title}
+                />
+                <IonCardHeader>
+                  <IonCardTitle>{movie.title}</IonCardTitle>
+                </IonCardHeader>
+                <IonCardContent>{movie.overview}</IonCardContent>
+              </IonCard>
+            </IonCol>
+          ))}
+        </IonRow>
+      </IonGrid>
+    </IonContent>
   );
 };
 

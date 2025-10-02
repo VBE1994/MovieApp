@@ -1,12 +1,26 @@
 import React from "react";
+import {
+  IonPage,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent
+} from "@ionic/react";
 
-const Home: React.FC = () => {
-  return (
-    <div style={{ padding: "1rem" }}>
-      <h1>Welcome to MovieApp</h1>
-      <p>This is the home page.</p>
-    </div>
-  );
-};
+import "./Home.css";  // <-- lisätään css käyttöön
+
+const Home: React.FC = () => (
+  <IonPage>
+    <IonHeader>
+      <IonToolbar>
+        <IonTitle>Home</IonTitle>
+      </IonToolbar>
+    </IonHeader>
+    <IonContent className="ion-padding home-container">
+      <h2 className="home-title">Welcome to MovieApp</h2>
+      <p className="home-text">This is the home page. Use the menu to navigate!</p>
+    </IonContent>
+  </IonPage>
+);
 
 export default Home;

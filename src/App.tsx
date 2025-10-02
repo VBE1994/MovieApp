@@ -1,42 +1,32 @@
 import React from "react";
+import { Redirect, Route } from "react-router-dom";
 import {
   IonApp,
-  IonTabs,
   IonRouterOutlet,
-  IonTabBar,
-  IonTabButton,
-  IonLabel
+  IonSplitPane,
+  setupIonicReact
 } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
-import { Route } from "react-router-dom";
 
+import Menu from "./components/Menu";
 import Home from "./pages/Home";
 import Movies from "./pages/Movies";
 import About from "./pages/About";
 
+setupIonicReact();
+
 const App: React.FC = () => (
   <IonApp>
     <IonReactRouter>
-      <IonTabs>
-        <IonRouterOutlet>
+      <IonSplitPane contentId="main">
+        <Menu />
+        <IonRouterOutlet id="main">
           <Route path="/home" component={Home} exact />
           <Route path="/movies" component={Movies} exact />
           <Route path="/about" component={About} exact />
-          <Route exact path="/" render={() => <Home />} />
+          <Redirect exact from="/" to="/home" />
         </IonRouterOutlet>
-
-        <IonTabBar slot="bottom">
-          <IonTabButton tab="home" href="/home">
-            <IonLabel>Home</IonLabel>
-          </IonTabButton>
-          <IonTabButton tab="movies" href="/movies">
-            <IonLabel>Movies</IonLabel>
-          </IonTabButton>
-          <IonTabButton tab="about" href="/about">
-            <IonLabel>About</IonLabel>
-          </IonTabButton>
-        </IonTabBar>
-      </IonTabs>
+      </IonSplitPane>
     </IonReactRouter>
   </IonApp>
 );
